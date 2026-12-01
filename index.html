@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>90 Day Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, analytical memo.
+   IDEA: a working model; the table is the page.
+   PICTURE: the ranked table, sticky beside the inputs that drive it.
+   COLOUR and TYPE: Open Standard's off-white and maroon only, tonal ramp for data; Geist.
+   LAYOUT: inputs left, sticky visual right; stacks below 980px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3e9e3,#1a0e14);--ink:light-dark(#250013,#f3e9e3);--pri:light-dark(#390922,#f3e9e3);--on:light-dark(#f3e9e3,#250013);
+--mut:light-dark(#6e5160,#b8a3ad);--line:light-dark(rgba(57,9,34,.13),rgba(243,233,227,.14));--tint:light-dark(rgba(57,9,34,.05),rgba(243,233,227,.06));--tint2:light-dark(rgba(57,9,34,.09),rgba(243,233,227,.11));
+--card:light-dark(rgba(255,255,255,.42),rgba(255,255,255,.03));
+--f1:light-dark(#390922,#f3d9e3);--f2:light-dark(#7a3456,#d9a5bb);--f3:light-dark(#ad6a87,#b3768f);--f4:light-dark(#c98fa7,#7e4a60);--f5:light-dark(#e0b6c6,#5c2f42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h2,h3{font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.025em;line-height:1.1}
+h3{font-size:15px;letter-spacing:-.01em}
+p{margin:.5em 0;max-width:62ch}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:14px max(4vw,16px);flex-wrap:wrap}
+.top b{font-weight:600}.top .sep{color:var(--mut)}
+.nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.nav a{text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;color:var(--mut)}
+.nav a:hover,.nav a.on{color:var(--ink);background:var(--tint2)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 max(4vw,16px)}
+section.dir{padding:56px 0 72px;border-bottom:1px solid var(--line)}
+section.dir:first-of-type{padding-top:40px}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,3.5vw,56px);align-items:start}
+.stick{position:sticky;top:72px}
+.intro{color:var(--mut);margin:12px 0 0}
+.mutp{color:var(--mut)}
+.blk{padding:24px 0;border-top:1px solid var(--line);margin-top:24px}
+.blk h3{margin-bottom:4px}
+.note{font-size:13px;color:var(--mut)}
+.w{margin:16px 0}
+.wh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.wh label{font-weight:500}
+.wh output{font-weight:600}
+.w p{font-size:13px;color:var(--mut);margin:2px 0 0}
+input[type=range]{width:100%;accent-color:var(--pri);height:24px;margin:4px 0 0}
+select,input[type=text]{font:inherit;font-size:16px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-height:42px}
+button{font:inherit;font-size:14px;font-weight:500;color:var(--ink);background:var(--tint);border:1px solid transparent;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+button:hover{background:var(--tint2)}
+button.on{background:var(--pri);color:var(--on)}
+button.ghost{background:none;border-color:var(--line)}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.util{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding-top:16px;border-top:1px dashed var(--line);align-items:center}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.change{font-size:14px;padding:10px 12px;border-radius:8px;background:var(--tint);margin-bottom:12px;min-height:42px}
+.change b{font-weight:600}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:20px;counter-reset:f}
+.flow div{background:var(--tint);border-radius:10px;padding:14px;font-size:13.5px;color:var(--mut);line-height:1.45;position:relative}
+.flow b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+.flow div:not(:last-child)::after{content:"→";position:absolute;right:-8px;top:14px;color:var(--mut);font-size:13px}
+.flash{animation:fl .9s}@keyframes fl{0%{background:var(--tint2)}100%{background:var(--tint)}}
+.tabs{display:flex;gap:6px;margin-bottom:10px;align-items:center;flex-wrap:wrap}.tabs .sp{flex:1}
+#vtable{max-height:calc(100vh - 290px);min-height:300px;overflow:auto;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:500;color:var(--mut);text-align:left;font-size:12.5px;padding:6px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1}
+td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.r{cursor:pointer}tr.r:hover td{background:var(--tint)}tr.sel td{background:var(--tint2)}
+td.n{text-align:right;white-space:nowrap;font-weight:600}
+.pn{font-weight:500;line-height:1.25}.pm{font-size:12.5px;color:var(--mut);line-height:1.3}
+.dl{font-size:12.5px;white-space:nowrap;text-align:right;width:40px;color:var(--mut)}.dl.up,.dl.dn{color:var(--ink);font-weight:500}
+.sbar{position:relative;height:10px;border-radius:3px;background:var(--tint);overflow:hidden;min-width:110px}
+.sbar i{position:absolute;top:0;bottom:0;transition:left .3s,width .3s}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pri);margin-left:6px;vertical-align:1px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mut);margin-top:10px}
+.key i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
+.fig{position:relative;min-height:420px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.card{margin-top:12px}
+.ch{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.score{font-size:26px;font-weight:600;letter-spacing:-.02em;text-align:right;line-height:1}
+.frow{display:grid;grid-template-columns:minmax(0,12.5em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:13.5px;margin:7px 0}
+.frow .t{height:6px;border-radius:3px;background:var(--tint2);overflow:hidden}.frow .t i{display:block;height:100%;background:var(--pri);border-radius:3px;transition:width .3s}
+.frow b{text-align:right;font-weight:600}
+.frow .why{grid-column:1/-1;font-size:12.5px;color:var(--mut);margin-top:-4px}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+.fields label{font-size:13px;color:var(--mut);display:block;margin-bottom:4px}
+.fields .full{grid-column:1/-1}
+.est{font-size:11.5px;padding:1px 6px;border-radius:4px;background:var(--tint2);color:var(--ink);margin-left:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.strip{display:grid;grid-template-columns:repeat(50,minmax(0,1fr));gap:2px;margin-top:10px}
+.strip i{aspect-ratio:1;border-radius:1px;background:var(--tint2)}.strip i.on{background:var(--pri)}.strip i.live{background:var(--f3)}
+.funnel{display:grid;gap:6px;margin-bottom:18px}
+.fun{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px}
+.fun .t{height:20px;background:var(--tint);border-radius:4px;overflow:hidden}.fun .t i{display:block;height:100%;background:var(--f3);transition:width .4s}
+.fun:last-child .t i{background:var(--pri)}.fun b{text-align:right}
+ol.rules{padding-left:1.2em;margin:10px 0}ol.rules li{margin:6px 0;color:var(--mut)}ol.rules li b{color:var(--ink);font-weight:500}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px}
+.chk input{width:18px;height:18px;accent-color:var(--pri);margin-top:2px}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3.5vw,56px);margin-top:40px}
+@media(max-width:980px){.why{grid-template-columns:minmax(0,1fr)}}
+.why h4{font-size:13px;font-weight:400;color:var(--mut);margin:0 0 8px}
+.wl{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;font-size:14px}
+.wl .m{color:var(--mut)}.wl b{font-weight:500}
+.why h3{margin-bottom:10px}
+.ros{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:16px}
+.ros div{border-top:2px solid var(--pri);padding-top:10px;font-size:14px;color:var(--mut)}
+.ros em{font-style:normal;font-size:12.5px;display:block}
+.ros b{display:block;color:var(--ink);font-weight:600;margin:2px 0 4px}
+.journey{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:18px}
+.journey div{background:var(--tint);border-radius:8px;padding:10px;font-size:13px;line-height:1.35;color:var(--mut)}
+.journey b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.journey .h{background:var(--f3)}.journey .h,.journey .h b{color:#fff}
+.journey .k{background:var(--pri)}.journey .k,.journey .k b{color:var(--on)}
+.vrow{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 10em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.vrow .t{height:16px;background:var(--tint);border-radius:4px;overflow:hidden}.vrow .t i{display:block;height:100%;transition:width .3s}
+.vrow b{text-align:right;line-height:1.2}.vrow b span{display:block;font-weight:400;font-size:12.5px;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{background:var(--tint);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--mut)}
+.tile b{display:block;color:var(--ink);font-weight:500;font-size:14px;margin-top:2px}
+.goal{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7em;gap:12px;align-items:center;margin:10px 0;font-size:14px}
+.goal .t{height:8px;background:var(--tint2);border-radius:4px;position:relative}
+.goal .t i{position:absolute;top:0;bottom:0;left:0;background:var(--pri);border-radius:4px}
+.goal .t s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.goal b{text-align:right;font-weight:600;white-space:nowrap}
+.asks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.ask .due{font-size:13px;color:var(--mut);margin:2px 0 8px}
+.ask ul{list-style:none;padding:0;margin:0}.ask li{padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.ask li b{display:block;font-weight:500}.ask li span{color:var(--mut);font-size:13px;display:block}
+footer{padding:40px 0 64px;font-size:13px;color:var(--mut)}
+footer .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:900px}
+footer h3{color:var(--ink);font-size:14px;margin-bottom:6px}
+@media(max-width:980px){.split{grid-template-columns:minmax(0,1fr)}.stick{position:static}#vtable{max-height:70vh}.asks,footer .cols{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.journey{grid-template-columns:repeat(3,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow div::after{display:none}.ros{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nav{display:none}.fields{grid-template-columns:minmax(0,1fr)}.hide-s{display:none}.goal,.vrow,.fun{grid-template-columns:minmax(0,1fr) 7em}.goal .t,.vrow .t,.fun .t{grid-column:1/-1;grid-row:2}.journey{grid-template-columns:repeat(2,minmax(0,1fr))}.frow{grid-template-columns:minmax(0,1fr) 2.4em}.frow .t{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <span><b>Founding Customer Success</b> <span class="sep">/</span> 90 Day Plan</span>
+  <nav class="nav" aria-label="Sections"><a href="#how">How it works</a><a href="#rank">Prioritization</a><a href="#corridors">Corridors</a><a href="#launch">First 10</a><a href="#scale">Scaled path</a><a href="#measure">Metrics</a><a href="#asks">Asks</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="dir" id="how">
+    <h2>How this prioritization matrix works</h2>
+    <p class="intro" style="max-width:80ch">Each of the 93 partners that are not yet live is scored from 0 to 100 on five factors. The weights set how much each factor counts, and the weighted average of the five factor scores becomes the partner's priority score, which sets its rank. The ten white glove launches are then picked from that ranked list using a separate set of rules.</p>
+    <div class="flow">
+      <div><b>Partner data</b>Stage, tech readiness, volume, sponsor, corridor status, off-ramp, and internal approvals for each partner.</div>
+      <div><b>Factor scores</b>Each input feeds one factor. Stage and readiness feed integration effort, and corridor status feeds regulatory and corridor readiness.</div>
+      <div><b>Weights</b>Relative, and always rescaled to 100%. Raising one favors partners that score well on that factor.</div>
+      <div><b>Priority and rank</b>The weighted average of the five scores, plus a judgment override of up to ±10 points where warranted.</div>
+      <div><b>First 10 and timeline</b>Pass or fail rules pick ten launches from the ranked list, which are then scheduled by stage and team capacity.</div>
+    </div>
+  </section>
+
+  <section class="dir" id="rank">
+    <div class="split">
+      <div>
+        <h2>Partner prioritization</h2>
+        <p class="intro">The default weights reflect my own view, with expected volume weighted highest, but each can be adjusted to see how the order responds.</p>
+
+        <div class="blk">
+          <h3>Weights</h3>
+          <div id="wctl"></div>
+          <div class="btns" style="margin-top:24px" id="presets"><button data-p="def">Default 30 / 25 / 15 / 15 / 15</button><button data-p="vol">Volume-heavy 50 / 20 / 10 / 10 / 10</button></div>
+          <p class="note">Volume-heavy shows what the order would look like if size were the main driver.</p>
+        </div>
+
+        <div class="blk" id="detail">
+          <h3>Partner detail</h3>
+          <p class="note">Select a partner or click a row in the table. Any change here rescores the partner and re-sorts the table.</p>
+          <select id="pick" aria-label="Choose a partner"></select>
+          <div id="insp"></div>
+        </div>
+
+        <div class="blk">
+          <h3>Scenarios</h3>
+          <p class="note">Each scenario changes one input that is likely to come up in discussion. The line above the table summarizes what moved.</p>
+          <div class="btns" id="scen" style="margin-top:10px"></div>
+          <div class="util"><button class="ghost" id="undo">Undo</button><button class="ghost" id="reset">Reset</button><button class="ghost" id="setbase">Set as baseline</button><span class="note">Arrows in the table show change from the baseline.</span></div>
+        </div>
+      </div>
+      <div class="stick">
+        <div class="change" id="change" aria-live="polite"><b>Baseline:</b> default weights.</div>
+        <div class="tabs"><button class="on" data-view="table">Table</button><button data-view="map">Chart</button><span class="sp"></span><button class="ghost" id="all">Show all 93</button></div>
+        <div id="vtable"></div>
+        <div id="vmap" hidden><div class="fig" id="mapfig" style="min-height:460px"><svg id="mapsvg" role="img" aria-label="Partners by value and launch readiness"></svg></div></div>
+        <div class="key" id="key"></div>
+        <p class="note" id="livenote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dir" id="corridors">
+    <div class="split">
+      <div>
+        <h2>Corridors where one partner can pull others live</h2>
+        <p class="intro">Five payout corridors in the book have senders that depend on a local off-ramp. When a ramp goes live, the liquidity score of every sender behind it improves.</p>
+        <div class="chips" id="cchips"></div>
+        <div id="cside"></div>
+        <div class="btns" style="margin-top:12px"><button id="simramp">Show scores if the ramp goes live</button></div>
+        <p class="note">The preview does not change the model. To apply it, change the ramp's stage in Partner detail.</p>
+      </div>
+      <div class="stick">
+        <div class="panel">
+          <div class="fig" id="cfig" style="min-height:460px"><svg id="csvg" role="img" aria-label="Ramps and the senders behind them"></svg></div>
+          <div class="note" id="stripcap"></div>
+          <div class="strip" id="strip" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dir" id="launch">
+    <div class="split">
+      <div>
+        <h2>First 10 white glove launches</h2>
+        <p class="intro">The ranking shows which partners matter most, but white glove time should go where it changes the outcome within 90 days. The ranked list is narrowed to ten launches using five rules:</p>
+        <ol class="rules">
+          <li><b>Leverage:</b> an expected volume score of at least <span id="r1v"></span>, or a network pull score of at least 70.</li>
+          <li><b>Reachable:</b> corridor not blocked, an off-ramp at least in progress, and a named integration contact.</li>
+          <li><b>Pairs move together:</b> a ramp and the sender it unlocks run as one workstream, ramp first.</li>
+          <li><b>Coverage:</b> the launches should leave behind playbooks for the corridors the long tail needs.</li>
+          <li><b>Capacity:</b> no more than <span id="r5v"></span> workstreams at a time. A new one starts as soon as a slot frees up.</li>
+        </ol>
+        <div class="w"><div class="wh"><label for="capw">Concurrent workstreams</label><output id="capwo"></output></div><input type="range" id="capw" min="1" max="5" step="1" value="3"></div>
+        <div class="w"><div class="wh"><label for="levv">Leverage threshold</label><output id="levvo"></output></div><input type="range" id="levv" min="40" max="90" step="5" value="60"></div>
+        <label class="chk"><input type="checkbox" id="incref" checked><span>Include Foxglove as a reference launch<br><span class="note">Foxglove is small, but its CEO is pushing to go live and announce it, which makes it the best early case study.</span></span></label>
+      </div>
+      <div class="stick">
+        <div class="panel">
+          <div class="note" style="margin-bottom:8px">From 93 unlaunched partners to 10 launches</div>
+          <div class="funnel" id="funnel"></div>
+          <div class="note" style="margin-bottom:6px">Launch timeline over 90 days</div>
+          <div class="fig" id="gfig" style="min-height:300px"><svg id="gsvg" role="img" aria-label="Launch timeline"></svg></div>
+          <p class="note" id="covnote"></p>
+          <p class="note">Bar length follows stage: 2 weeks to live from testnet, 4 from integrating, 6 from kickoff, and 8 from signed. A paired sender goes live 2 weeks after its ramp.</p>
+        </div>
+      </div>
+    </div>
+    <div id="why"></div>
+    <h3 style="margin-top:40px">Example: Heron and Bluefin</h3>
+    <p class="note" style="max-width:none">Weeks are counted from the start of the workstream, which begins on day <span id="hbStart">14</span> in the timeline above.</p>
+    <div class="ros">
+      <div><em>Week 1</em><b>Align</b>Secure an exec sponsor at Bluefin, which has none. Confirm Heron's requirements for accepting OUSD. Check licensing and Travel Rule setup for both.</div>
+      <div><em>Week 2</em><b>Commit</b>Three-way pilot terms: Bluefin commits inbound volume, Heron commits to accept OUSD with a payout SLA, and Open Standard covers switching costs.</div>
+      <div><em>Weeks 2 to 6</em><b>Integrate</b>One checklist and one channel. Testnet peso payouts end to end, reconciliation, and an owner for failed payouts. Heron goes live at week 6.</div>
+      <div><em>Weeks 6 to 8</em><b>Pilot</b>Bluefin sends through Heron in production with volume limits, daily monitoring, and written stop criteria. Bluefin goes live at week 8.</div>
+      <div><em>Weeks 8 to 10</em><b>Expand</b>Raise limits, then move Fennec Remit and Rivet Exchange onto the same route.</div>
+    </div>
+  </section>
+
+  <section class="dir" id="scale">
+    <div class="split">
+      <div>
+        <h2>Scaled path for the long tail</h2>
+        <p class="intro" style="color:var(--ink)">Each white glove launch leaves behind a playbook for its corridor, so the remaining <span id="nRest">83</span> partners follow a path that has already worked. Most of it is automated, with a person involved at go-live approval and for exceptions.</p>
+        <p class="mutp">The <span id="nAssist">26</span> partners that clear the leverage threshold but are not in the first 10 get assisted onboarding, meaning weekly cohort office hours and a launch desk. The other <span id="nSelf">57</span> are self-serve, with docs, a sandbox, a status page, and alerts.</p>
+        <div class="blk">
+          <h3>Switching incentive</h3>
+          <p class="note">Minting and redemption are already free, so the incentive covers the two costs that remain: switching from USDC, and the local payout leg for the first 60 days. Rewards on balances then give partners a reason to stay.</p>
+          <div class="w"><div class="wh"><label for="kb">Average balance</label><output id="kbo"></output></div><input type="range" id="kb" min="50000" max="5000000" step="50000" value="250000"></div>
+          <div class="w"><div class="wh"><label for="kf">Monthly flow</label><output id="kfo"></output></div><input type="range" id="kf" min="100000" max="10000000" step="100000" value="1000000"></div>
+          <div class="w"><div class="wh"><label for="kr">Rewards rate</label><output id="kro"></output></div><input type="range" id="kr" min="0" max="6" step=".25" value="4"><p>Illustrative, and needs to be confirmed against actual terms.</p></div>
+          <div class="w"><div class="wh"><label for="kp">Payout subsidy</label><output id="kpo"></output></div><input type="range" id="kp" min="0" max="20" step="1" value="5"></div>
+          <div class="w"><div class="wh"><label for="kc">Switching cost covered</label><output id="kco"></output></div><input type="range" id="kc" min="0" max="30" step="1" value="10"><p>Paid once on the balance converted from USDC.</p></div>
+        </div>
+      </div>
+      <div class="stick">
+        <div class="panel">
+          <div class="note" style="margin-bottom:8px">Partner journey</div>
+          <div class="journey">
+            <div><b>1 Assess</b>Readiness check on day 0</div>
+            <div><b>2 Playbook</b>Checklist for their corridor</div>
+            <div><b>3 Sandbox</b>Keys and sample code</div>
+            <div><b>4 Certify</b>Automated testnet checks</div>
+            <div class="h"><b>5 Approve</b>A person signs off on go-live</div>
+            <div class="k"><b>6 Activate</b>First funded wallet starts the incentive</div>
+          </div>
+          <p class="note" style="margin:-6px 0 18px">Steps 1 to 4 are automated. Repeated test failures, any compliance or liquidity issue, or volume above the white glove threshold go to a person.</p>
+          <div class="note" style="margin-bottom:6px">Monthly value to this partner</div>
+          <div id="calc"></div>
+          <p class="note" id="calcnote"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dir" id="measure">
+    <div class="split">
+      <div>
+        <h2>Weekly metrics and day 90 targets</h2>
+        <p class="intro" style="color:var(--ink)">A partner counts as live once it has an active OUSD wallet that earns rewards and moves volume. A created wallet or a passed testnet does not count. Volume is reported as actual rather than expected, and flows between paired partners are only counted once, since Bluefin's sends and Heron's payouts are the same dollars.</p>
+        <p class="mutp">The weekly review is limited to decisions: which blockers to escalate and which accounts to pull forward. The volume target is set on day 14, once actual flows have been collected.</p>
+      </div>
+      <div class="stick">
+        <div class="panel">
+          <div class="note" style="margin-bottom:8px">Weekly scorecard</div>
+          <div class="tiles">
+            <div class="tile">Leading<b>Named tech owner</b></div><div class="tile">Leading<b>Stage conversion</b></div><div class="tile">Leading<b>Days in stage</b></div><div class="tile">Leading<b>Blockers over 14 days</b></div>
+            <div class="tile">Lagging<b>Live partners</b></div><div class="tile">Lagging<b>Actual OUSD volume</b></div><div class="tile">Lagging<b>Balances earning rewards</b></div><div class="tile">Lagging<b>4 consecutive active weeks</b></div>
+          </div>
+          <div class="note" style="margin:20px 0 2px">Day 90 targets, to be confirmed on day 14</div>
+          <div id="goals"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dir" id="asks">
+    <h2>Asks of sales, product, and leadership</h2>
+    <p class="intro">Each ask is tied to the partners it would unblock. Figures update with the model above.</p>
+    <div class="asks" id="askcols"></div>
+  </section>
+</main>
+
+<footer><div class="wrap"><div class="cols">
+  <div><h3>Assumptions</h3>Expected volume is not actual or committed volume. Saltmarsh's $20M comes from sales call notes, the Quarry Treasury row was shifted by one column in the CRM export, and the Vantage Payroll and Verity Payments volumes are segment medians.</div>
+  <div><h3>Sources</h3><a href="https://stripe.com/newsroom/news/ousd-is-now-available-on-stripe">Stripe: OUSD on Stripe</a><br><a href="https://crypto.news/chainlink-powers-data-for-new-open-usd-stablecoin/">crypto.news: OUSD chains and EEA note</a><br><a href="https://intercom.help/helpnotabene/en/articles/7170253-vasp-network">Notabene: VASP network</a></div>
+</div></div></footer>
+
+<script>
+// Prioritization model. Five factors from the case, each scored 0-100, weighted sum = priority.
+const STAGE_SHORT = {'Signed, not started':'Signed','Kickoff scheduled':'Kickoff','Integrating':'Integrating','Testnet':'Testnet','Live':'Live'};
+const STAGE_LIST = ['Signed','Kickoff','Integrating','Testnet','Live'];
+const CORR = {Philippines:'PHP',Mexico:'MXN',India:'INR',Nigeria:'NGN',Brazil:'BRL'};
+const CORR_NAME = {PHP:'Philippine peso',MXN:'Mexican peso',INR:'Indian rupee',NGN:'Nigerian naira',BRL:'Brazilian real'};
+const PAYOUT = new Set(['Remittance','Payroll','Marketplace payouts','B2B cross-border','Merchant acceptance']);
+const STALE_BEFORE = '2026-07-31';
+const FACTORS = [
+  ['V','Expected volume'],
+  ['I','Integration effort'],
+  ['R','Regulatory and corridor readiness'],
+  ['L','Liquidity dependencies'],
+  ['N','Network pull']
+];
+
+function defaultSettings(){
+  return {
+    w:{V:30,I:25,R:15,L:15,N:15},
+    cap:10e6, floor:30e3,
+    conf:{crm:1, shifted:1, notes:.8, missing:.6},
+    stagePts:{Signed:0,Kickoff:30,Integrating:60,Testnet:90},
+    segMod:{Treasury:10,'Card issuing':-10,'Merchant acceptance':-10},
+    reg:{cleared:100,unknown:60,blocked:10},
+    ramp:{Live:100,Testnet:85,Integrating:65,Kickoff:50,Signed:45},
+    liqSet:{notneeded:100,available:100,pending:55,unavailable:20},
+    proof:80, noRamp:20,
+    levV:60, levN:70, capacity:3, picks:10, includeRef:true,
+    dur:{Signed:56,Kickoff:42,Integrating:28,Testnet:14}, pairLag:14, scaledLive:17, wgHit:.8
+  };
+}
+
+function initPartners(raw){
+  return raw.map((p,i)=>{
+    const arrow = p.g.includes('→');
+    const dest = arrow ? p.g.split('→').pop() : p.g;
+    const isRamp = p.s==='Exchange / on-ramp' && !!CORR[p.g];
+    const corr = CORR[dest] || null;
+    const dependent = !isRamp && !!corr && (arrow || PAYOUT.has(p.s));
+    const no = p.no || '';
+    return {id:i, n:p.n, seg:p.s, geo:p.g, signed:p.d, st:STAGE_SHORT[p.st], r:p.r, v:p.v, vs:p.vs, sp:p.sp, no,
+      isRamp, corr:(isRamp||dependent)?corr:null, dependent, explicit:/Blocked: needs a PHP off-ramp/.test(no),
+      regAuto:(p.g.startsWith('EU')||p.n==='Saltmarsh Remit')?'unknown':'cleared',
+      apprAuto:/no integration contact/i.test(no)?'nocontact':/Board approval|security review|Compliance review/i.test(no)?'pending':'none',
+      reg:'auto', liq:'auto', appr:'auto', ovr:0, why:'', ref:/case study/i.test(no)};
+  });
+}
+
+const clamp=(x,a=0,b=100)=>Math.max(a,Math.min(b,x));
+const median=a=>{const s=a.filter(x=>x!=null).sort((x,y)=>x-y);if(!s.length)return null;const m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;};
+
+function compute(P, S){
+  const segMed={}, stageMed={};
+  for(const seg of new Set(P.map(p=>p.seg))) segMed[seg]=median(P.filter(p=>p.seg===seg&&p.vs!=='missing').map(p=>p.v));
+  for(const st of STAGE_LIST) stageMed[st]=Math.round(median(P.filter(p=>p.st===st).map(p=>p.r))||1);
+  const rows = P.map(p=>({p, vol:p.vs==='missing'?segMed[p.seg]:p.v, r:p.r==null?stageMed[p.st]:p.r, imputedR:p.r==null}));
+  const C={};
+  for(const k of Object.keys(CORR_NAME)) C[k]={key:k, ramps:[], deps:[], proof:[], demand:0};
+  for(const x of rows){ const p=x.p; if(!p.corr) continue;
+    if(p.isRamp) C[p.corr].ramps.push(x);
+    else if(p.st==='Live') C[p.corr].proof.push(x);
+    else { C[p.corr].deps.push(x); C[p.corr].demand+=x.vol; } }
+  for(const c of Object.values(C)){
+    c.rampBest = c.ramps.length ? Math.max(...c.ramps.map(x=>S.ramp[x.p.st])) : 0;
+    c.top = c.deps.slice().sort((a,b)=>b.vol-a.vol)[0];
+    c.primary = c.ramps.slice().sort((a,b)=>S.ramp[b.p.st]-S.ramp[a.p.st]||b.r-a.r||b.vol-a.vol)[0]||null;
+  }
+  const lg=Math.log10;
+  for(const x of rows){
+    const p=x.p;
+    // Expected volume: log scale, discounted when the figure is unverified
+    x.conf = S.conf[p.vs] ?? 1;
+    x.V = clamp(x.conf*100*(lg(Math.min(Math.max(x.vol,S.floor),S.cap))-lg(S.floor))/(lg(S.cap)-lg(S.floor)));
+    // Integration effort: higher score = less effort to reach live
+    x.apprS = p.appr==='auto'?p.apprAuto:p.appr;
+    let I = p.st==='Live'?100 : .55*S.stagePts[p.st] + .3*((x.r-1)/4*100) + (S.segMod[p.seg]||0) + (p.sp?10:0);
+    if(/CEO personally/i.test(p.no)) I+=10;
+    if(/sandbox/i.test(p.no)) I+=5;
+    if(x.apprS==='pending') I-=15;
+    if(x.apprS==='nocontact') I-=40;
+    x.I = clamp(I);
+    // Regulatory and corridor readiness
+    x.regS = p.reg==='auto'?p.regAuto:p.reg;
+    x.R = S.reg[x.regS];
+    // Liquidity dependencies
+    if(p.dependent && p.st!=='Live'){
+      const c=C[p.corr], proof=(!p.explicit&&c.proof.length)?S.proof:0, best=Math.max(c.rampBest,proof);
+      x.L = best>0?best:S.noRamp;
+      x.liqWhy = c.ramps.length&&c.rampBest>=proof ? `${c.primary.p.n} is at ${c.primary.p.st}` : proof ? `${c.proof[0].p.n} is live on this route` : 'no off-ramp partner in the book';
+      x.liqAuto = x.L>=80?'available':x.L>=45?'pending':'unavailable';
+    } else { x.L=100; x.liqWhy='no local payout leg needed'; x.liqAuto='notneeded'; }
+    if(p.liq!=='auto'){ x.L=S.liqSet[p.liq]; x.liqWhy='set by hand'; }
+    x.liqS = p.liq==='auto'?x.liqAuto:p.liq;
+    // Network pull
+    let N=15;
+    if(p.isRamp) N = clamp(100*lg(C[p.corr].demand/1e6+1)/lg(35)) * (C[p.corr].primary===x?1:.5);
+    else if(p.dependent && p.st!=='Live') N = C[p.corr].top===x ? 50 : (C[p.corr].ramps.length||C[p.corr].proof.length) ? 35 : 20;
+    if(p.ref) N+=15;
+    if(/co-marketing/i.test(p.no)) N+=10;
+    x.N = clamp(N);
+    const W=S.w, sw=W.V+W.I+W.R+W.L+W.N||1;
+    x.contrib={}; let s=0;
+    for(const [k] of FACTORS){ x.contrib[k]=W[k]*x[k]/sw; s+=x.contrib[k]; }
+    x.base=s;
+    x.pr = clamp(s + p.ovr);
+    x.reach = x.R>=50 && x.L>=45 && x.apprS!=='nocontact';
+    const vw=W.V+W.N||1, lw=W.I+W.R+W.L||1;
+    x.value=(W.V*x.V+W.N*x.N)/vw;
+    x.launch=(W.I*x.I+W.R*x.R+W.L*x.L)/lw;
+    x.lane = p.st==='Live'?'Live' : x.apprS==='nocontact'?'Nurture' : !x.reach?'Unblock' : x.I>=55?'Ready':'Build';
+  }
+  const ranked = rows.filter(x=>x.p.st!=='Live').sort((a,b)=>b.pr-a.pr||b.vol-a.vol);
+  ranked.forEach((x,i)=>x.rank=i+1);
+  for(const x of ranked) x.levOK = x.V>=S.levV || x.N>=S.levN;
+  const picked=[], streams=[], has=x=>picked.includes(x);
+  const add=(xs,why)=>{const ok=xs.filter(x=>!has(x)); if(!ok.length||picked.length+ok.length>S.picks) return false; ok.forEach(x=>{picked.push(x);x.whyPick=why;}); if(ok.length>1){ok[0].pairWith=ok[1];ok[1].pairWith=ok[0];} streams.push(ok); return true;};
+  const short=x=>x.p.n.split(' ')[0];
+  for(const x of ranked){ x.skip=null; x.pairWith=null; x.reason=null; }
+  if(S.includeRef) for(const x of ranked.filter(x=>x.p.ref)) if(add([x],'ref')) x.reason='Reference launch';
+  const rampTaken=k=>picked.find(y=>y.p.isRamp&&y.p.corr===k);
+  const notReach=x=>x.apprS==='nocontact'?'No named integration contact':x.R<50?'Corridor blocked':'No off-ramp in progress';
+  for(const x of ranked){
+    if(has(x)) continue;
+    if(!x.levOK){ x.skip='Below the leverage threshold'; continue; }
+    if(!x.reach){ x.skip=notReach(x); continue; }
+    const taken=x.p.isRamp&&rampTaken(x.p.corr);
+    if(taken){ x.skip=`${x.p.corr} off-ramp already covered by ${short(taken)}`; continue; }
+    if(picked.length>=S.picks){ x.skip='The ten slots filled before reaching it'; continue; }
+    if(x.p.isRamp){
+      const dep=C[x.p.corr].deps.filter(d=>!has(d)&&d.levOK&&d.R>=50&&d.apprS!=='nocontact').sort((a,b)=>b.vol-a.vol)[0];
+      if(add(dep?[x,dep]:[x],'ramp')){
+        if(dep){ x.reason=`${x.p.corr} off-ramp, paired with ${short(dep)}`; dep.reason=`${C[x.p.corr].top===dep?'Largest':'Top'} ${x.p.corr} sender, paired with ${short(x)}`; }
+        else x.reason=`${x.p.corr} off-ramp`;
+      } else x.skip='Not enough slots left for it and its sender';
+    } else if(x.p.dependent && x.L<100 && x.p.liq==='auto' && /is at/.test(x.liqWhy)){
+      const ramp=rampTaken(x.p.corr)?null:C[x.p.corr].ramps.filter(r=>!has(r)).sort((a,b)=>b.pr-a.pr)[0];
+      if(add(ramp?[ramp,x]:[x],'sender')){
+        if(ramp){ x.reason=`Paired with ${short(ramp)}, its ${x.p.corr} off-ramp`; ramp.reason=`${x.p.corr} off-ramp for ${short(x)}`; }
+        else x.reason='High volume, reachable';
+      } else x.skip='Not enough slots left for it and its off-ramp';
+    } else if(add([x],'standalone')) x.reason=x.V>=S.levV?'High volume, reachable':'Unlocks a corridor';
+  }
+  const lowest=Math.max(0,...picked.map(x=>x.rank));
+  const excluded=ranked.filter(x=>!has(x)&&x.rank<lowest);
+  // Schedule: each workstream takes a free slot as soon as one opens. Duration comes from stage;
+  // a paired sender goes live pairLag days after its ramp, or on its own timeline if that is later.
+  const slots=Array(Math.max(1,S.capacity)).fill(0);
+  for(const g of streams){
+    const k=slots.indexOf(Math.min(...slots)), t0=slots[k];
+    let end=0;
+    if(g.length>1&&g[0].p.isRamp){
+      const ramp=g[0], rEnd=S.dur[ramp.p.st]||0;
+      ramp.start=t0; ramp.end=t0+rEnd;
+      for(const x of g.slice(1)){ x.start=t0; x.end=t0+Math.max(S.dur[x.p.st]||0, rEnd+S.pairLag); end=Math.max(end,x.end); }
+      end=Math.max(end,ramp.end);
+    } else for(const x of g){ x.start=t0; x.end=t0+(S.dur[x.p.st]||0); end=Math.max(end,x.end); }
+    g.start=t0; g.end=end; slots[k]=end;
+  }
+  const funnel={all:ranked.length, lev:ranked.filter(x=>x.levOK).length, reach:ranked.filter(x=>x.levOK&&x.reach).length, picked:picked.length};
+  const pk=new Set(picked);
+  const rest=ranked.filter(x=>!pk.has(x));
+  const tiers={assisted:rest.filter(x=>x.levOK).length, self:rest.filter(x=>!x.levOK).length, rest:rest.length};
+  const live=rows.filter(x=>x.p.st==='Live'), verified=live.filter(x=>x.p.apprAuto!=='pending').length;
+  const wgBy90=picked.filter(x=>x.end<=90).length;
+  const wgTarget=Math.round(wgBy90*S.wgHit);
+  const targets={liveNow:live.length, verified, toVerify:live.length-verified, wgBy90, wgTarget, scaled:S.scaledLive, liveTarget:live.length+wgTarget+S.scaledLive};
+  return {rows, ranked, picked, streams, corridors:C, funnel, tiers, targets, excluded};
+}
+
+
+
+</script>
+<script>
+{
+const RAW = [{"n":"Ember Treasury","s":"Remittance","g":"EU\u2192Brazil","d":"2026-10-19","st":"Signed, not started","v":316000,"vs":"crm","r":2,"sp":false,"no":"Compliance review in progress on their side"},{"n":"Oakline Wallet","s":"Payroll","g":"Philippines","d":"2026-06-27","st":"Signed, not started","v":803000,"vs":"crm","r":2,"sp":false,"no":""},{"n":"Everly Payments","s":"Treasury","g":"US","d":"2026-07-19","st":"Signed, not started","v":161000,"vs":"crm","r":3,"sp":false,"no":""},{"n":"Wren Exchange","s":"Payroll","g":"Philippines","d":"2026-08-26","st":"Signed, not started","v":744000,"vs":"crm","r":3,"sp":false,"no":""},{"n":"Everly Wallet","s":"B2B cross-border","g":"Singapore","d":"2026-07-08","st":"Signed, not started","v":1513000,"vs":"crm","r":1,"sp":true,"no":""},{"n":"Redwater Bank","s":"B2B cross-border","g":"Mexico","d":"2026-05-24","st":"Signed, not started","v":431000,"vs":"crm","r":2,"sp":false,"no":""},{"n":"Quarry Pay","s":"Marketplace payouts","g":"US","d":"2026-05-05","st":"Kickoff scheduled","v":643000,"vs":"crm","r":3,"sp":true,"no":""},{"n":"Zephyr Money","s":"Treasury","g":"Canada","d":"2026-10-18","st":"Signed, not started","v":2011000,"vs":"crm","r":2,"sp":true,"no":""},{"n":"Marlow Financial","s":"B2B cross-border","g":"UK","d":"2026-09-18","st":"Testnet","v":593000,"vs":"crm","r":4,"sp":true,"no":"Interested in multi-chain support"},{"n":"Quarry Labs","s":"Marketplace payouts","g":"US","d":"2026-05-22","st":"Signed, not started","v":965000,"vs":"crm","r":1,"sp":true,"no":"Waiting on internal security review"},{"n":"Upland Finance","s":"Merchant acceptance","g":"India","d":"2026-09-10","st":"Signed, not started","v":422000,"vs":"crm","r":2,"sp":false,"no":""},{"n":"Jasper Commerce","s":"Card issuing","g":"Canada","d":"2026-05-28","st":"Integrating","v":370000,"vs":"crm","r":3,"sp":false,"no":""},{"n":"Vantage Payroll","s":"Payroll","g":"Singapore","d":"2026-06-09","st":"Signed, not started","v":null,"vs":"missing","r":1,"sp":true,"no":"Fields missing from CRM."},{"n":"Driftwood Transfer","s":"B2B cross-border","g":"India","d":"2026-05-13","st":"Integrating","v":1529000,"vs":"crm","r":3,"sp":true,"no":""},{"n":"Quarry Treasury","s":"Card issuing","g":"US","d":"2026-10-02","st":"Kickoff scheduled","v":1287000,"vs":"shifted","r":null,"sp":true,"no":"Interested in multi-chain support"},{"n":"Harbor Finance","s":"B2B cross-border","g":"Singapore","d":"2026-07-20","st":"Signed, not started","v":523000,"vs":"crm","r":2,"sp":true,"no":"Asked about rewards on balances"},{"n":"Verity Transfer","s":"Card issuing","g":"Singapore","d":"2026-07-23","st":"Integrating","v":151000,"vs":"crm","r":3,"sp":false,"no":""},{"n":"Orchard Remit","s":"Payroll","g":"Nigeria","d":"2026-10-18","st":"Signed, not started","v":165000,"vs":"crm","r":1,"sp":false,"no":""},{"n":"Larkspur Exchange","s":"Payroll","g":"Philippines","d":"2026-10-04","st":"Signed, not started","v":149000,"vs":"crm","r":1,"sp":true,"no":"Asked for a dedicated Slack channel"},{"n":"Brightline Payroll","s":"Marketplace payouts","g":"Philippines","d":"2026-10-08","st":"Signed, not started","v":202000,"vs":"crm","r":1,"sp":false,"no":"Board approval needed before go-live"},{"n":"Verity Payroll","s":"Treasury","g":"Mexico","d":"2026-07-11","st":"Signed, not started","v":69000,"vs":"crm","r":1,"sp":false,"no":"Using another stablecoin today"},{"n":"Quill Remit","s":"Remittance","g":"EU\u2192Brazil","d":"2026-05-01","st":"Signed, not started","v":3063000,"vs":"crm","r":1,"sp":true,"no":"Board approval needed before go-live"},{"n":"Redwater Wallet","s":"Marketplace payouts","g":"Mexico","d":"2026-08-30","st":"Live","v":342000,"vs":"crm","r":5,"sp":true,"no":""},{"n":"Verity Payments","s":"Marketplace payouts","g":"Brazil","d":"2026-10-27","st":"Signed, not started","v":null,"vs":"missing","r":2,"sp":true,"no":"Fields missing from CRM."},{"n":"Larkspur Wallet","s":"Card issuing","g":"Mexico","d":"2026-08-10","st":"Signed, not started","v":275000,"vs":"crm","r":2,"sp":false,"no":""},{"n":"Northgate Transfer","s":"Payroll","g":"Singapore","d":"2026-06-21","st":"Kickoff scheduled","v":1639000,"vs":"crm","r":3,"sp":false,"no":"Wants a co-marketing announcement at launch"},{"n":"Rivet Treasury","s":"Marketplace payouts","g":"Mexico","d":"2026-10-23","st":"Signed, not started","v":5132000,"vs":"crm","r":3,"sp":true,"no":""},{"n":"Galloway Transfer","s":"Remittance","g":"US\u2192India","d":"2026-08-09","st":"Integrating","v":1373000,"vs":"crm","r":4,"sp":true,"no":""},{"n":"Tidewater Pay","s":"Treasury","g":"Brazil","d":"2026-07-25","st":"Integrating","v":97000,"vs":"crm","r":4,"sp":false,"no":"Requested API sandbox access"},{"n":"Zephyr Payments","s":"Payroll","g":"Mexico","d":"2026-07-29","st":"Signed, not started","v":173000,"vs":"crm","r":2,"sp":true,"no":"Compliance review in progress on their side"},{"n":"Ember Labs","s":"Treasury","g":"Philippines","d":"2026-05-26","st":"Integrating","v":886000,"vs":"crm","r":4,"sp":false,"no":""},{"n":"Quarry Commerce","s":"Card issuing","g":"Brazil","d":"2026-08-04","st":"Kickoff scheduled","v":5124000,"vs":"crm","r":3,"sp":true,"no":"Waiting on internal security review"},{"n":"Tidewater Treasury","s":"Exchange / on-ramp","g":"Canada","d":"2026-08-23","st":"Signed, not started","v":602000,"vs":"crm","r":1,"sp":true,"no":""},{"n":"Lumen Exchange","s":"Exchange / on-ramp","g":"Mexico","d":"2026-08-30","st":"Signed, not started","v":4453000,"vs":"crm","r":2,"sp":true,"no":"Requested API sandbox access"},{"n":"Larkspur Financial","s":"Merchant acceptance","g":"Singapore","d":"2026-10-05","st":"Signed, not started","v":1197000,"vs":"crm","r":3,"sp":false,"no":""},{"n":"Cedar Wallet","s":"Remittance","g":"UK\u2192Nigeria","d":"2026-08-23","st":"Signed, not started","v":236000,"vs":"crm","r":3,"sp":true,"no":"Using another stablecoin today"},{"n":"Ember Financial","s":"Treasury","g":"Canada","d":"2026-09-07","st":"Signed, not started","v":352000,"vs":"crm","r":3,"sp":true,"no":""},{"n":"Ashgrove Finance","s":"Marketplace payouts","g":"Philippines","d":"2026-10-18","st":"Live","v":4284000,"vs":"crm","r":5,"sp":false,"no":"Waiting on internal security review"},{"n":"Ember Finance","s":"B2B cross-border","g":"Brazil","d":"2026-07-04","st":"Signed, not started","v":263000,"vs":"crm","r":1,"sp":true,"no":""},{"n":"Jasper Pay","s":"B2B cross-border","g":"Canada","d":"2026-05-04","st":"Kickoff scheduled","v":144000,"vs":"crm","r":3,"sp":false,"no":""},{"n":"Quarry Financial","s":"Payroll","g":"Brazil","d":"2026-05-08","st":"Integrating","v":961000,"vs":"crm","r":3,"sp":false,"no":""},{"n":"Dunmore Commerce","s":"Treasury","g":"US","d":"2026-08-15","st":"Kickoff scheduled","v":5905000,"vs":"crm","r":3,"sp":true,"no":""},{"n":"Ember Capital","s":"B2B cross-border","g":"Nigeria","d":"2026-08-04","st":"Signed, not started","v":360000,"vs":"crm","r":2,"sp":false,"no":"Using another stablecoin today"},{"n":"Ember Exchange","s":"Merchant acceptance","g":"UK","d":"2026-10-15","st":"Signed, not started","v":1906000,"vs":"crm","r":3,"sp":true,"no":""},{"n":"Indigo Money","s":"Remittance","g":"US\u2192Philippines","d":"2026-05-06","st":"Integrating","v":255000,"vs":"crm","r":4,"sp":false,"no":"Wants a co-marketing announcement at launch"},{"n":"Orchard Payments","s":"Card issuing","g":"US","d":"2026-07-15","st":"Integrating","v":143000,"vs":"crm","r":4,"sp":true,"no":""},{"n":"Rivet Exchange","s":"Remittance","g":"US\u2192Philippines","d":"2026-05-27","st":"Signed, not started","v":1548000,"vs":"crm","r":2,"sp":false,"no":""},{"n":"Fennec Remit","s":"Remittance","g":"US\u2192Philippines","d":"2026-06-08","st":"Integrating","v":1547000,"vs":"crm","r":4,"sp":true,"no":""},{"n":"Nimbus Labs","s":"Card issuing","g":"US","d":"2026-05-12","st":"Kickoff scheduled","v":1097000,"vs":"crm","r":3,"sp":false,"no":""},{"n":"Driftwood Commerce","s":"B2B cross-border","g":"Philippines","d":"2026-08-07","st":"Signed, not started","v":217000,"vs":"crm","r":2,"sp":true,"no":""},{"n":"Larkspur Money","s":"Merchant acceptance","g":"US","d":"2026-08-15","st":"Testnet","v":3399000,"vs":"crm","r":5,"sp":true,"no":""},{"n":"Zephyr Payroll","s":"Exchange / on-ramp","g":"Mexico","d":"2026-05-05","st":"Integrating","v":507000,"vs":"crm","r":4,"sp":false,"no":""},{"n":"Granite Pay","s":"Marketplace payouts","g":"Brazil","d":"2026-07-08","st":"Live","v":1095000,"vs":"crm","r":5,"sp":false,"no":""},{"n":"Pinecrest Wallet","s":"Card issuing","g":"Singapore","d":"2026-09-01","st":"Signed, not started","v":59000,"vs":"crm","r":2,"sp":true,"no":"Compliance review in progress on their side"},{"n":"Solace Money","s":"Remittance","g":"US\u2192India","d":"2026-07-28","st":"Live","v":752000,"vs":"crm","r":5,"sp":true,"no":""},{"n":"Kinetic Bank","s":"B2B cross-border","g":"Canada","d":"2026-06-29","st":"Signed, not started","v":1561000,"vs":"crm","r":2,"sp":false,"no":""},{"n":"Fennec Finance","s":"Payroll","g":"UK","d":"2026-10-12","st":"Signed, not started","v":291000,"vs":"crm","r":3,"sp":false,"no":"Board approval needed before go-live"},{"n":"Kestrel Payments","s":"B2B cross-border","g":"Mexico","d":"2026-10-12","st":"Integrating","v":910000,"vs":"crm","r":3,"sp":false,"no":"Wants a co-marketing announcement at launch"},{"n":"Vantage Capital","s":"Marketplace payouts","g":"Canada","d":"2026-10-16","st":"Integrating","v":673000,"vs":"crm","r":4,"sp":false,"no":""},{"n":"Galloway Commerce","s":"Remittance","g":"UK\u2192Nigeria","d":"2026-06-06","st":"Signed, not started","v":216000,"vs":"crm","r":3,"sp":false,"no":""},{"n":"Copperleaf Labs","s":"B2B cross-border","g":"US","d":"2026-08-31","st":"Integrating","v":70000,"vs":"crm","r":4,"sp":false,"no":"Wants a co-marketing announcement at launch"},{"n":"Pinecrest Treasury","s":"Treasury","g":"US","d":"2026-05-22","st":"Signed, not started","v":351000,"vs":"crm","r":2,"sp":true,"no":""},{"n":"Pelican Capital","s":"Exchange / on-ramp","g":"Nigeria","d":"2026-09-27","st":"Integrating","v":99000,"vs":"crm","r":4,"sp":false,"no":""},{"n":"Indigo Exchange","s":"Remittance","g":"US\u2192India","d":"2026-07-20","st":"Signed, not started","v":1497000,"vs":"crm","r":3,"sp":false,"no":"Asked for a dedicated Slack channel"},{"n":"Saltmarsh Remit","s":"Remittance","g":"US\u2192Mexico","d":"2026-09-07","st":"Kickoff scheduled","v":20000000,"vs":"notes","r":null,"sp":true,"no":"Fields missing from CRM. Sales call notes: ~$20M/month US\u2192MX corridor, currently on a correspondent bank."},{"n":"Tamarind Remit","s":"Exchange / on-ramp","g":"Philippines","d":"2026-07-29","st":"Signed, not started","v":1558000,"vs":"crm","r":3,"sp":true,"no":""},{"n":"Rivet Transfer","s":"Treasury","g":"US","d":"2026-08-30","st":"Signed, not started","v":65000,"vs":"crm","r":1,"sp":true,"no":"Board approval needed before go-live"},{"n":"Indigo Treasury","s":"B2B cross-border","g":"UK","d":"2026-08-28","st":"Live","v":227000,"vs":"crm","r":5,"sp":false,"no":""},{"n":"Tidewater Bank","s":"Card issuing","g":"Mexico","d":"2026-06-14","st":"Live","v":368000,"vs":"crm","r":5,"sp":false,"no":"Compliance review in progress on their side"},{"n":"Quarry Capital","s":"Merchant acceptance","g":"Singapore","d":"2026-08-04","st":"Kickoff scheduled","v":74000,"vs":"crm","r":2,"sp":false,"no":""},{"n":"Nimbus Payments","s":"B2B cross-border","g":"India","d":"2026-06-23","st":"Signed, not started","v":111000,"vs":"crm","r":3,"sp":true,"no":""},{"n":"Alder Treasury","s":"Payroll","g":"EU","d":"2026-10-03","st":"Integrating","v":1357000,"vs":"crm","r":4,"sp":true,"no":""},{"n":"Upland Financial","s":"Marketplace payouts","g":"UK","d":"2026-07-17","st":"Kickoff scheduled","v":165000,"vs":"crm","r":4,"sp":false,"no":""},{"n":"Indigo Capital","s":"Payroll","g":"UK","d":"2026-08-10","st":"Integrating","v":1475000,"vs":"crm","r":4,"sp":false,"no":"Waiting on internal security review"},{"n":"Dunmore Financial","s":"Payroll","g":"Mexico","d":"2026-09-21","st":"Signed, not started","v":771000,"vs":"crm","r":1,"sp":false,"no":""},{"n":"Foxglove Commerce","s":"Marketplace payouts","g":"US","d":"2026-09-19","st":"Testnet","v":310000,"vs":"crm","r":5,"sp":true,"no":"CEO personally pushing; wants to go live in 2 weeks and announce it. Live case study potential."},{"n":"Ironvale Pay","s":"Exchange / on-ramp","g":"US","d":"2026-06-11","st":"Integrating","v":2225000,"vs":"crm","r":4,"sp":false,"no":""},{"n":"Pinecrest Remit","s":"Payroll","g":"US","d":"2026-09-18","st":"Signed, not started","v":823000,"vs":"crm","r":2,"sp":true,"no":"Asked for a dedicated Slack channel"},{"n":"Bluefin Transfer","s":"Remittance","g":"US\u2192Philippines","d":"2026-09-25","st":"Integrating","v":6500000,"vs":"crm","r":4,"sp":false,"no":"Blocked: needs a PHP off-ramp partner that accepts OUSD."},{"n":"Copperleaf Payroll","s":"Treasury","g":"Nigeria","d":"2026-06-19","st":"Kickoff scheduled","v":654000,"vs":"crm","r":3,"sp":true,"no":""},{"n":"Silverpine Finance","s":"Remittance","g":"EU\u2192Brazil","d":"2026-06-02","st":"Integrating","v":259000,"vs":"crm","r":4,"sp":false,"no":""},{"n":"Ironvale Capital","s":"Payroll","g":"UK","d":"2026-08-23","st":"Integrating","v":493000,"vs":"crm","r":4,"sp":false,"no":""},{"n":"Northgate Money","s":"Merchant acceptance","g":"Philippines","d":"2026-05-28","st":"Kickoff scheduled","v":746000,"vs":"crm","r":2,"sp":true,"no":""},{"n":"Upland Remit","s":"Marketplace payouts","g":"Nigeria","d":"2026-10-28","st":"Integrating","v":397000,"vs":"crm","r":4,"sp":false,"no":""},{"n":"Quarry Remit","s":"Merchant acceptance","g":"Singapore","d":"2026-10-04","st":"Signed, not started","v":1660000,"vs":"crm","r":2,"sp":false,"no":""},{"n":"Kinetic Exchange","s":"Treasury","g":"EU","d":"2026-10-07","st":"Signed, not started","v":1309000,"vs":"crm","r":2,"sp":true,"no":"Using another stablecoin today"},{"n":"Willow Labs","s":"B2B cross-border","g":"Brazil","d":"2026-08-15","st":"Kickoff scheduled","v":391000,"vs":"crm","r":3,"sp":false,"no":""},{"n":"Verity Pay","s":"Exchange / on-ramp","g":"India","d":"2026-09-01","st":"Testnet","v":140000,"vs":"crm","r":4,"sp":false,"no":""},{"n":"Upland Capital","s":"Treasury","g":"Mexico","d":"2026-05-08","st":"Kickoff scheduled","v":30000,"vs":"crm","r":3,"sp":false,"no":""},{"n":"Cobalt Treasury","s":"Card issuing","g":"Canada","d":"2026-06-22","st":"Integrating","v":1653000,"vs":"crm","r":4,"sp":false,"no":"Interested in multi-chain support"},{"n":"Dunmore Remit","s":"Marketplace payouts","g":"Mexico","d":"2026-07-07","st":"Signed, not started","v":4744000,"vs":"crm","r":1,"sp":false,"no":"Board approval needed before go-live"},{"n":"Redwater Transfer","s":"Remittance","g":"US\u2192Mexico","d":"2026-05-24","st":"Integrating","v":1484000,"vs":"crm","r":4,"sp":true,"no":""},{"n":"Wren Pay","s":"Exchange / on-ramp","g":"US","d":"2026-08-22","st":"Integrating","v":488000,"vs":"crm","r":4,"sp":false,"no":""},{"n":"Indigo Pay","s":"Marketplace payouts","g":"Singapore","d":"2026-06-01","st":"Integrating","v":209000,"vs":"crm","r":3,"sp":false,"no":"Asked for a dedicated Slack channel"},{"n":"Pinecrest Finance","s":"Exchange / on-ramp","g":"US","d":"2026-05-11","st":"Signed, not started","v":631000,"vs":"crm","r":1,"sp":false,"no":"Asked about rewards on balances"},{"n":"Harbor Treasury","s":"Merchant acceptance","g":"Philippines","d":"2026-07-07","st":"Signed, not started","v":292000,"vs":"crm","r":2,"sp":true,"no":"Compliance review in progress on their side"},{"n":"Tamarind Commerce","s":"Marketplace payouts","g":"India","d":"2026-06-08","st":"Live","v":1315000,"vs":"crm","r":5,"sp":false,"no":""},{"n":"Meridian Global Payroll","s":"Payroll","g":"US","d":"2026-10-24","st":"Signed, not started","v":48000000,"vs":"crm","r":1,"sp":false,"no":"Biggest name in the network. Engineering team not staffed for this until next year; no integration contact named."},{"n":"Granite Labs","s":"Remittance","g":"EU\u2192Brazil","d":"2026-07-27","st":"Signed, not started","v":3781000,"vs":"crm","r":2,"sp":true,"no":""},{"n":"Heron Exchange","s":"Exchange / on-ramp","g":"Philippines","d":"2026-08-10","st":"Kickoff scheduled","v":900000,"vs":"crm","r":4,"sp":false,"no":"PHP on/off-ramp. Will prioritize OUSD only once there is committed inbound corridor volume."}];
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fm=v=>v>=1e6?'$'+(v/1e6).toFixed(v>=1e7?0:1)+'M':'$'+Math.round(v/1e3)+'k';
+const COL={V:'var(--f1)',I:'var(--f2)',R:'var(--f3)',L:'var(--f4)',N:'var(--f5)'};
+const DEF={V:'Monthly volume on a log scale, capped at $10M so that one large account does not dominate. Figures from sales notes or imputed from segment medians are discounted.',
+ I:'Stage, tech readiness, segment complexity, and sponsor. Pending internal approvals or a missing integration contact lower the score.',
+ R:'Whether the corridor is cleared, still under review, or blocked. EU-facing partners start as under review given the EEA restrictions on promoting OUSD.',
+ L:'Whether a local off-ramp exists for the payout leg. This is tied to the ramp partner\'s stage, so moving a ramp moves every partner behind it.',
+ N:'Whether the partner can pull others live, as a ramp does, or can be pulled live by a partner further along in the same corridor.'};
+let P=initPartners(RAW), S=defaultSettings(), out, base, prev, view='table', showAll=false, sel=P.find(p=>p.n==='Bluefin Transfer').id, hist=[], corrSel='PHP', simOn=false;
+const byN=n=>P.find(p=>p.n===n);
+const snap=()=>JSON.stringify({P:P.map(p=>({st:p.st,r:p.r,v:p.v,vs:p.vs,sp:p.sp,reg:p.reg,liq:p.liq,appr:p.appr,ovr:p.ovr,why:p.why})),S});
+const restore=j=>{const o=JSON.parse(j);o.P.forEach((q,i)=>Object.assign(P[i],q));S=o.S;};
+const ranks=o=>{const m={};o.ranked.forEach(x=>m[x.p.id]=x.rank);return m;};
+const pct=k=>{const t=Object.values(S.w).reduce((a,b)=>a+b,0)||1;return Math.round(S.w[k]/t*100)+'%';};
+function setBase(){out=compute(P,S);base={rank:ranks(out)};prev={rank:base.rank,picked:new Set(out.picked.map(x=>x.p.id))};}
+
+function update(label){
+  out=compute(P,S);
+  const r=ranks(out), pk=new Set(out.picked.map(x=>x.p.id));
+  if(label){
+    let moved=0,best=null,worst=null;
+    for(const x of out.ranked){const d=(prev.rank[x.p.id]||x.rank)-x.rank;if(d)moved++;if(!best||d>best.d)best={x,d};if(!worst||d<worst.d)worst={x,d};}
+    const inn=[...pk].filter(i=>!prev.picked.has(i)).map(i=>P[i].n), outt=[...prev.picked].filter(i=>!pk.has(i)).map(i=>P[i].n);
+    let t=`${moved} partner${moved===1?'':'s'} moved.`;
+    if(best&&best.d>0) t+=` ${best.x.p.n} up ${best.d} to #${best.x.rank}.`;
+    if(worst&&worst.d<0) t+=` ${worst.x.p.n} down ${-worst.d}.`;
+    t+= (inn.length||outt.length) ? ` First 10: ${inn.map(n=>'added '+n).concat(outt.map(n=>'removed '+n)).join(', ')}.` : ' First 10 unchanged.';
+    $('#change').innerHTML=`<b>${esc(label)}:</b> ${esc(t)}`;
+    $('#change').classList.remove('flash');void $('#change').offsetWidth;$('#change').classList.add('flash');
+  }
+  prev={rank:r,picked:pk};
+  renderAll();
+}
+function act(label,fn){hist.push(snap());if(hist.length>50)hist.shift();fn();update(label);}
+
+function buildControls(){
+  $('#wctl').innerHTML=FACTORS.map(([k,n])=>`<div class="w"><div class="wh"><label for="w${k}"><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${COL[k]};margin-right:8px;border:1px solid var(--line)"></i>${n}</label><output id="w${k}o"></output></div><input type="range" id="w${k}" min="0" max="60" step="1" value="${S.w[k]}"><p>${DEF[k]}</p></div>`).join('');
+  FACTORS.forEach(([k,n])=>{const el=$('#w'+k);el.addEventListener('input',()=>{S.w[k]=+el.value;outW();});el.addEventListener('change',()=>{hist.push(snap());update(`${n} weight set to ${pct(k)}`);});});
+  $('#presets').onclick=e=>{const b=e.target.closest('button');if(!b)return;const vol=b.dataset.p==='vol';act(vol?'Volume-heavy weights':'Default weights',()=>{S.w=vol?{V:50,I:20,R:10,L:10,N:10}:{V:30,I:25,R:15,L:15,N:15};});syncInputs();};
+  const SC=[['Heron goes live',()=>{byN('Heron Exchange').st='Live';}],['Heron slips back to signed',()=>{const h=byN('Heron Exchange');h.st='Signed';h.r=2;}],['Saltmarsh volume confirmed, corridor blocked',()=>{const s=byN('Saltmarsh Remit');s.vs='crm';s.reg='blocked';}],['Meridian names an integration contact',()=>{const m=byN('Meridian Global Payroll');m.appr='pending';m.r=2;}]];
+  $('#scen').innerHTML=SC.map((s,i)=>`<button data-s="${i}">${s[0]}</button>`).join('');
+  $('#scen').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=SC[+b.dataset.s];act(s[0],s[1]);syncInputs();};
+  $('#undo').onclick=()=>{if(!hist.length)return;restore(hist.pop());syncInputs();update('Undo');};
+  $('#reset').onclick=()=>{act('Reset',()=>{P=initPartners(RAW);S=defaultSettings();});syncInputs();};
+  $('#setbase').onclick=()=>{setBase();renderAll();$('#change').innerHTML='<b>New baseline set.</b> Arrows now show change from here.';};
+  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('on',x===b));$('#vtable').hidden=view!=='table';$('#vmap').hidden=view!=='map';$('#all').hidden=view!=='table';drawMap();});
+  $('#all').onclick=()=>{showAll=!showAll;$('#all').textContent=showAll?'Show top 20':'Show all 93';renderTable();};
+  $('#vtable').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)select(+tr.dataset.id,true);});
+  $('#mapsvg').addEventListener('click',e=>{const c=e.target.closest('[data-id]');if(c)select(+c.dataset.id,true);});
+  $('#pick').innerHTML=P.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('');
+  $('#pick').onchange=()=>select(+$('#pick').value,false);
+  const bindS=(id,key,lab)=>{const el=$('#'+id);el.addEventListener('input',()=>{$('#'+id+'o').textContent=id==='levv'?`${el.value} (about ${fm(30e3*Math.pow(10,el.value/100*Math.log10(S.cap/30e3)))}/month)`:el.value;});el.addEventListener('change',()=>act(`${lab} set to ${el.value}`,()=>S[key]=+el.value));};
+  bindS('capw','capacity','Concurrent workstreams');bindS('levv','levV','Leverage threshold');
+  $('#incref').onchange=e=>act(e.target.checked?'Foxglove included':'Foxglove excluded',()=>S.includeRef=e.target.checked);
+  ['kb','kf','kr','kp','kc'].forEach(id=>$('#'+id).addEventListener('input',renderCalc));
+  $('#simramp').onclick=()=>{simOn=!simOn;$('#simramp').classList.toggle('on',simOn);drawCorr();};
+}
+function outW(){FACTORS.forEach(([k])=>$('#w'+k+'o').textContent=pct(k));}
+function syncInputs(){FACTORS.forEach(([k])=>$('#w'+k).value=S.w[k]);outW();$('#capw').value=S.capacity;$('#levv').value=S.levV;$('#incref').checked=S.includeRef;}
+
+/* table */
+function sbar(x){let l=0,h='';for(const [k] of FACTORS){const w=x.contrib[k];h+=`<i style="left:${l}%;width:${w}%;background:${COL[k]}"></i>`;l+=w;}return `<div class="sbar" title="Score ${x.pr.toFixed(1)}">${h}</div>`;}
+function renderTable(){
+  const rows=showAll?out.ranked:out.ranked.slice(0,20), pk=new Set(out.picked);
+  $('#vtable').innerHTML=`<table><thead><tr><th>#</th><th class="hide-s"></th><th>Partner</th><th>Factor contribution</th><th style="text-align:right">Score</th></tr></thead><tbody>${rows.map(x=>{
+    const d=(base.rank[x.p.id]||x.rank)-x.rank;
+    return `<tr class="r${sel===x.p.id?' sel':''}" data-id="${x.p.id}"><td class="n">${x.rank}</td><td class="dl hide-s ${d>0?'up':d<0?'dn':''}">${d>0?'↑'+d:d<0?'↓'+(-d):''}</td><td><div class="pn">${esc(x.p.n)}${pk.has(x)?'<span class="dot" title="In the first 10"></span>':''}</div><div class="pm">${esc(x.p.seg)} · ${esc(x.p.geo)} · ${fm(x.vol)}</div></td><td>${sbar(x)}</td><td class="n">${x.pr.toFixed(1)}</td></tr>`;}).join('')}</tbody></table>`;
+  $('#key').innerHTML=FACTORS.map(([k,n])=>`<span><i style="background:${COL[k]};border:1px solid var(--line)"></i>${n}</span>`).join('')+'<span><span class="dot" style="margin:0 5px 0 0"></span>In the first 10</span>';
+  const live=out.rows.filter(x=>x.p.st==='Live'), flag=live.filter(x=>x.p.apprAuto==='pending').map(x=>x.p.n);
+  $('#livenote').textContent=`The ${live.length} live partners are not ranked and are handled separately. ${flag.join(' and ')} are marked live but have open review notes, so both need to be verified first.`;
+}
+
+/* chart */
+const LC={Ready:'var(--f1)',Build:'var(--f3)',Unblock:'var(--f4)',Nurture:'none'};
+function drawMap(){
+  const s=$('#mapsvg');if(view!=='map'||!s.clientWidth)return;const W=s.clientWidth,H=s.clientHeight,m={l:34,r:12,t:12,b:36};
+  const X=v=>m.l+v/100*(W-m.l-m.r), Y=v=>H-m.b-v/100*(H-m.t-m.b);
+  let h=`<rect x="${X(50)}" y="${Y(100)}" width="${X(100)-X(50)}" height="${Y(50)-Y(100)}" fill="var(--tint)"/><line x1="${X(50)}" x2="${X(50)}" y1="${Y(0)}" y2="${Y(100)}" stroke="var(--line)"/><line x1="${X(0)}" x2="${X(100)}" y1="${Y(50)}" y2="${Y(50)}" stroke="var(--line)"/>`;
+  h+=`<text x="${X(50)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mut)">Launch readiness: integration, corridor, liquidity →</text><text transform="translate(12 ${Y(50)}) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--mut)">Value: volume and network pull →</text>`;
+  const pk=new Set(out.picked);
+  for(const x of out.ranked.slice().reverse()){const r=Math.min(3+Math.sqrt(x.vol/1e6)*2.2,15);h+=`<circle cx="${X(x.launch)}" cy="${Y(x.value)}" r="${r}" fill="${LC[x.lane]}" fill-opacity="${x.lane==='Nurture'?0:.75}" stroke="${pk.has(x)?'var(--ink)':x.lane==='Nurture'?'var(--mut)':'none'}" stroke-width="1.5" style="cursor:pointer" data-id="${x.p.id}"><title>${esc(x.p.n)}: #${x.rank}, ${x.pr.toFixed(1)}</title></circle>`;}
+  h+=[[75,95,'Launch now'],[25,95,'High value, not ready'],[75,4,'Ready, lower value'],[25,4,'Later']].map(([a,b,t])=>`<text x="${X(a)}" y="${Y(b)}" text-anchor="middle" font-size="12" fill="var(--mut)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${t}</text>`).join('');
+  if(W>520){const L=[];for(const x of out.picked.slice().sort((a,b)=>b.value-a.value)){const nm=x.p.n.split(' ')[0],flip=X(x.launch)+9+nm.length*7>W-4;let lx=flip?X(x.launch)-9:X(x.launch)+9,ly=Y(x.value)-7;while(L.some(q=>Math.abs(q[0]-lx)<70&&Math.abs(q[1]-ly)<14))ly+=14;L.push([lx,ly]);h+=`<text x="${lx}" y="${ly}" text-anchor="${flip?'end':'start'}" font-size="12" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="3">${esc(nm)}</text>`;}}
+  s.innerHTML=h;
+}
+
+/* detail */
+function select(id,scroll){sel=id;$('#pick').value=id;renderInspector();renderTable();if(scroll&&innerWidth>980)$('#detail').scrollIntoView({block:'nearest'});}
+const REGL={cleared:'Cleared',unknown:'Under review',blocked:'Blocked'}, APPL={none:'None',pending:'Pending',nocontact:'No integration contact'};
+const LIQL={notneeded:'Not needed',available:'Available',pending:'In progress',unavailable:'Unavailable'};
+function renderInspector(){
+  const x=out.rows.find(r=>r.p.id===sel), p=x.p, live=p.st==='Live';
+  const why={V:x.conf<1?`Discounted: volume is ${p.vs==='notes'?'from sales notes':'imputed from the segment median'}.`:'',I:x.apprS!=='none'?`Internal approvals: ${APPL[x.apprS].toLowerCase()}.`:'',R:`Corridor status: ${REGL[x.regS].toLowerCase()}.`,L:p.liq!=='auto'?`Off-ramp set to ${LIQL[p.liq].toLowerCase()}.`:`Off-ramp ${LIQL[x.liqS].toLowerCase()}: ${x.liqWhy}.`,N:p.isRamp?`Ramp for the ${p.corr} corridor.`:p.dependent?`Sender in the ${p.corr} corridor.`:''};
+  const opt=(v,cur,l)=>`<option value="${v}"${v===cur?' selected':''}>${l}</option>`;
+  $('#insp').innerHTML=`<div class="panel card">
+    <div class="ch"><div><div class="pn">${esc(p.n)}</div><div class="pm">${esc(p.seg)} · ${esc(p.geo)} · signed ${esc(p.signed)}</div></div><div><div class="score">${live?'Live':x.pr.toFixed(1)}</div><div class="pm" style="text-align:right">${live?'not ranked':'#'+x.rank+' of 93'}</div></div></div>
+    ${p.no?`<p class="pm" style="margin:8px 0 4px">CRM note: ${esc(p.no)}</p>`:''}
+    ${FACTORS.map(([k,n])=>`<div class="frow"><span>${n}</span><span class="t"><i style="width:${x[k]}%"></i></span><b>${Math.round(x[k])}</b>${why[k]?`<span class="why">${esc(why[k])}</span>`:''}</div>`).join('')}
+    ${p.ovr?`<p class="pm">Judgment override: ${p.ovr>0?'+':''}${p.ovr}${p.why?' ('+esc(p.why)+')':''}</p>`:''}
+  </div>
+  <div class="fields">
+    <div><label for="i-st">Stage</label><select id="i-st">${['Signed','Kickoff','Integrating','Testnet','Live'].map(s=>opt(s,p.st,s)).join('')}</select></div>
+    <div><label for="i-r">Tech readiness${x.imputedR?' <span class="est">estimated</span>':''}</label><select id="i-r">${[1,2,3,4,5].map(v=>opt(String(v),String(x.r),v+' of 5')).join('')}</select></div>
+    <div><label for="i-v">Monthly volume ($)${p.vs==='missing'?' <span class="est">estimated</span>':p.vs==='notes'?' <span class="est">from sales notes</span>':''}</label><input id="i-v" type="text" inputmode="numeric" value="${Math.round(x.vol).toLocaleString('en-US')}"></div>
+    <div><label for="i-sp">Exec sponsor</label><select id="i-sp">${opt('Yes',p.sp?'Yes':'No','Yes')}${opt('No',p.sp?'Yes':'No','No')}</select></div>
+    <div><label for="i-reg">Corridor status</label><select id="i-reg">${['cleared','unknown','blocked'].map(v=>opt(v,x.regS,REGL[v])).join('')}</select></div>
+    <div><label for="i-liq">Off-ramp</label><select id="i-liq">${['notneeded','available','pending','unavailable'].map(v=>opt(v,x.liqS,LIQL[v])).join('')}</select></div>
+    <div class="full"><label for="i-appr">Internal approvals</label><select id="i-appr">${['none','pending','nocontact'].map(v=>opt(v,x.apprS,APPL[v])).join('')}</select></div>
+    <div class="full"><label for="i-o">Judgment override: <b id="i-oo">${p.ovr>0?'+':''}${p.ovr}</b></label><input id="i-o" type="range" min="-10" max="10" step="1" value="${p.ovr}"></div>
+    <div class="full"><label for="i-why">Reason for override</label><input id="i-why" type="text" value="${esc(p.why)}"></div>
+  </div>`;
+  const ch=(id,lab,fn)=>$('#'+id).addEventListener('change',e=>act(`${p.n}: ${lab}`,()=>fn(e.target.value)));
+  ch('i-st','stage changed',v=>{p.st=v;});ch('i-r','tech readiness changed',v=>{p.r=+v;});ch('i-sp','exec sponsor changed',v=>{p.sp=v==='Yes';});
+  ch('i-reg','corridor status changed',v=>{p.reg=v===p.regAuto?'auto':v;});ch('i-liq','off-ramp changed',v=>{p.liq=v===x.liqAuto?'auto':v;});ch('i-appr','internal approvals changed',v=>{p.appr=v===p.apprAuto?'auto':v;});
+  ch('i-v','volume changed',v=>{const n=+String(v).replace(/[^0-9.]/g,'');if(!isNaN(n)){p.v=n;p.vs='crm';}});
+  $('#i-v').addEventListener('input',e=>{const el=e.target,d=el.value.replace(/[^0-9]/g,'');el.value=d?(+d).toLocaleString('en-US'):'';});
+  $('#i-o').addEventListener('input',e=>$('#i-oo').textContent=(e.target.value>0?'+':'')+e.target.value);
+  ch('i-o','override changed',v=>{p.ovr=+v;});$('#i-why').addEventListener('change',e=>{p.why=e.target.value;renderInspector();});
+}
+
+/* corridors */
+const STORY={PHP:'Bluefin needs a PHP off-ramp that accepts OUSD, and Heron will only prioritize OUSD once there is committed inbound volume, so each is the other\'s missing piece. Ashgrove Finance is marked live on Philippine payouts with a security review still open. If that route is real, it is a second way to unblock Bluefin.',
+ MXN:'The largest corridor by expected volume, mostly due to Saltmarsh\'s ~$20M, which comes from sales notes and still needs to be validated. Zephyr Payroll is integrating as a ramp, and Redwater Wallet is already live on Mexican payouts.',
+ INR:'Smaller, but the route is already proven by Solace Money and Tamarind Commerce. Verity Pay is on testnet as the ramp.',
+ NGN:'Low volume but inexpensive to prove out, which makes it a good first test of the scaled path. Pelican Capital is integrating, and Ember Capital already uses another stablecoin.',
+ BRL:'There is no ramp partner in the book. Granite Pay is live on Brazilian payouts, so the first question is whether its route can be shared. If not, sourcing a ramp is a sales ask, and the EU-origin senders also need an answer on the EEA question.'};
+function renderCorrSide(){
+  const C=out.corridors;
+  $('#cchips').innerHTML=Object.values(C).map(c=>`<button data-c="${c.key}" class="${c.key===corrSel?'on':''}">${c.key} · ${fm(c.demand)}</button>`).join('');
+  $('#cchips').onclick=e=>{const b=e.target.closest('button');if(!b)return;corrSel=b.dataset.c;simOn=false;$('#simramp').classList.remove('on');renderCorrSide();drawCorr();};
+  const c=C[corrSel];
+  $('#cside').innerHTML=`<h3>${CORR_NAME[c.key]}</h3><p class="note" style="color:var(--ink)">${esc(STORY[c.key])}</p>`;
+  $('#simramp').hidden=!c.primary||c.primary.p.st==='Live';
+}
+function drawCorr(){
+  const s=$('#csvg');if(!s.clientWidth)return;const W=s.clientWidth,H=s.clientHeight,c=out.corridors[corrSel];
+  let sim=null;if(simOn&&c.primary){const P2=P.map(p=>({...p}));P2[c.primary.p.id].st='Live';sim=compute(P2,S);}
+  const deps=c.deps.slice().sort((a,b)=>b.vol-a.vol).slice(0,9), narrow=W<520;
+  const xR=4,xH=narrow?W*.33:W*.34,xS=narrow?W*.48:W*.5,maxV=Math.max(...deps.map(d=>d.vol),1);
+  const top=28,rowH=Math.min(44,(H-top-80)/Math.max(deps.length,1)),hubY=top+rowH*deps.length/2;
+  let h=`<text x="${xR}" y="14" font-size="12" fill="var(--mut)">Ramps</text><text x="${xS}" y="14" font-size="12" fill="var(--mut)">Senders · stage · score${sim?' now → if ramp live':''}</text>`;
+  c.ramps.forEach((r,i)=>{const y=hubY+(i-(c.ramps.length-1)/2)*54,prim=r===c.primary,w=narrow?92:110;
+    h+=`<line x1="${xR+w}" y1="${y}" x2="${xH-22}" y2="${hubY}" stroke="var(--pri)" stroke-opacity="${prim?.8:.3}" stroke-width="${prim?1.6:1}" ${prim?'':'stroke-dasharray="3 4"'}/>`;
+    h+=`<rect x="${xR}" y="${y-18}" width="${w}" height="36" rx="7" fill="${prim?'var(--pri)':'none'}" stroke="var(--pri)"/><text x="${xR+10}" y="${y-2}" font-size="12.5" font-weight="600" fill="${prim?'var(--on)':'var(--ink)'}">${esc(r.p.n.split(' ')[0])}</text><text x="${xR+10}" y="${y+12}" font-size="11.5" fill="${prim?'var(--on)':'var(--mut)'}">${sim&&prim?'Live (preview)':r.p.st}${prim?'':' · backup'}</text>`;});
+  if(!c.ramps.length) h+=`<rect x="${xR}" y="${hubY-18}" width="110" height="36" rx="7" fill="none" stroke="var(--mut)" stroke-dasharray="4 4"/><text x="${xR+10}" y="${hubY+4}" font-size="12.5" fill="var(--mut)">No ramp</text>`;
+  h+=`<circle cx="${xH}" cy="${hubY}" r="22" fill="var(--pri)"/><text x="${xH}" y="${hubY+4}" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--on)">${c.key}</text><text x="${xH}" y="${hubY+40}" text-anchor="middle" font-size="12" fill="var(--mut)">${fm(c.demand)}/mo</text>`;
+  deps.forEach((d,i)=>{const y=top+rowH*i+rowH/2,g=d.L/100,bw=Math.max(4,(W-xS-8)*.5*d.vol/maxV),nx=sim?sim.rows[d.p.id]:null;
+    h+=`<path d="M${xH+22},${hubY} C${(xH+xS)/2},${hubY} ${(xH+xS)/2},${y} ${xS-4},${y}" fill="none" stroke="var(--pri)" stroke-opacity="${.15+g*.6}" stroke-width="${.8+g*1.6}" ${g<.6?'stroke-dasharray="3 4"':''}/>`;
+    h+=`<rect x="${xS}" y="${y-7}" width="${bw}" height="5" rx="2" fill="var(--f3)"/><text x="${xS}" y="${y+11}" font-size="12.5" fill="var(--ink)">${esc(narrow?d.p.n.split(' ')[0]:d.p.n)} <tspan fill="var(--mut)">${fm(d.vol)} · ${d.p.st} · ${d.pr.toFixed(0)}${nx?' → ':''}</tspan>${nx?`<tspan font-weight="600">${nx.pr.toFixed(0)}</tspan>`:''}${d.p.explicit&&(nx?nx.L:d.L)<100?' <tspan fill="var(--mut)">(blocked)</tspan>':''}</text>`;});
+  if(c.deps.length>deps.length) h+=`<text x="${xS}" y="${top+rowH*deps.length+12}" font-size="12" fill="var(--mut)">+${c.deps.length-deps.length} smaller senders</text>`;
+  const py=H-34;h+=`<text x="${xR}" y="${py-10}" font-size="12" fill="var(--mut)">Live partners already on this route</text>`;
+  (c.proof.length?c.proof:[null]).forEach((p,i)=>{const x=xR+i*(narrow?118:160);h+=p?`<rect x="${x}" y="${py-2}" width="${narrow?110:150}" height="26" rx="6" fill="var(--tint2)"/><text x="${x+9}" y="${py+15}" font-size="12" fill="var(--ink)">${esc(p.p.n)}</text>`:`<text x="${x}" y="${py+15}" font-size="12" fill="var(--mut)">None</text>`;});
+  if(sim){const gain=deps.reduce((a,d)=>a+Math.max(0,sim.rows[d.p.id].pr-d.pr),0);h+=`<text x="${W-6}" y="${py+15}" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">+${gain.toFixed(0)} points across senders</text>`;}
+  s.innerHTML=h;
+  const ids=new Set([...c.ramps,...c.deps,...c.proof].map(x=>x.p.id));
+  $('#strip').innerHTML=P.map(p=>`<i class="${ids.has(p.id)?(p.st==='Live'?'live':'on'):''}"></i>`).join('');
+  $('#stripcap').textContent=`${ids.size} of 100 partners are in this corridor.`;
+}
+
+/* launch */
+function renderLaunch(){
+  $('#r1v').textContent=S.levV;$('#r5v').textContent=S.capacity;$('#capwo').textContent=S.capacity;$('#levvo').textContent=`${S.levV} (about ${fm(30e3*Math.pow(10,S.levV/100*Math.log10(S.cap/30e3)))}/month)`;
+  const f=out.funnel,F=[['Unlaunched partners',f.all],['Meet the leverage rule',f.lev],['Also reachable in 90 days',f.reach],['Selected',f.picked]];
+  $('#funnel').innerHTML=F.map(([l,v])=>`<div class="fun"><span>${l}</span><span class="t"><i style="width:${v/f.all*100}%"></i></span><b>${v}</b></div>`).join('');
+  drawGantt();
+  const corrs=[...new Set(out.picked.filter(x=>x.p.corr).map(x=>x.p.corr))];
+  const t=out.targets;$('#covnote').textContent=`${t.wgBy90} of ${out.picked.length} scheduled to be live by day 90. Corridor playbooks covered: ${corrs.join(', ')||'none'}. Expected volume of the ten: ${fm(out.picked.reduce((a,x)=>a+x.vol,0))}/month.`;
+  const hb=out.picked.find(x=>x.p.n==='Heron Exchange');$('#hbStart').textContent=hb?hb.start:'14';$('#nRest').textContent=out.tiers.rest;$('#nAssist').textContent=out.tiers.assisted;$('#nSelf').textContent=out.tiers.self;
+  renderGoals();
+  renderWhy();
+}
+function drawGantt(){
+  const s=$('#gsvg');if(!s.clientWidth)return;const W=s.clientWidth,st=out.streams,narrow=W<520,lab=narrow?110:200,rowH=26,top=24,H=Math.max(280,top+st.length*rowH+28);
+  s.parentNode.style.minHeight=H+'px';const MX=120,X=d=>lab+Math.min(d,MX)/MX*(W-lab-6);
+  let h=[0,30,60,90,120].map(d=>`<line x1="${X(d)}" x2="${X(d)}" y1="${top-4}" y2="${H-22}" stroke="${d===90?'var(--ink)':'var(--line)'}"/><text x="${X(d)}" y="14" text-anchor="${d===0?'start':d===120?'end':'middle'}" font-size="12" fill="var(--mut)">Day ${d}</text>`).join('');
+  h+=`<rect x="${X(90)}" y="${top-4}" width="${X(120)-X(90)}" height="${H-22-top+4}" fill="var(--tint)"/>`;
+  st.forEach((g,i)=>{const y=top+i*rowH,name=g.map(x=>x.p.n.split(' ')[0]).join(' + ');
+    h+=`<text x="0" y="${y+16}" font-size="12.5" fill="var(--ink)">${esc(narrow?name.slice(0,15):name)}</text>`;
+    g.forEach((x,j)=>{const late=x.end>90;h+=`<rect x="${X(x.start)}" y="${y+5+j*7}" width="${Math.max(2,X(x.end)-X(x.start))}" height="${g.length>1?9:14}" rx="3" fill="${x.p.isRamp?'var(--f3)':'var(--pri)'}" fill-opacity="${late?.45:1}"><title>${esc(x.p.n)}: day ${x.start} to day ${x.end}</title></rect>`;});
+    if(g.end>MX) h+=`<text x="${X(MX)-4}" y="${y+16}" text-anchor="end" font-size="11.5" fill="var(--mut)">day ${g.end}</text>`;});
+  h+=`<g font-size="12" fill="var(--mut)"><rect x="${lab}" y="${H-13}" width="10" height="9" rx="2" fill="var(--f3)"/><text x="${lab+14}" y="${H-5}">Ramp</text><rect x="${lab+62}" y="${H-13}" width="10" height="9" rx="2" fill="var(--pri)"/><text x="${lab+76}" y="${H-5}">Sender or standalone</text></g>`;
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=h;
+}
+
+/* calculator */
+function renderCalc(){
+  const b=+$('#kb').value,f=+$('#kf').value,r=+$('#kr').value,p=+$('#kp').value,c=+$('#kc').value;
+  $('#kbo').textContent=fm(b);$('#kfo').textContent=fm(f);$('#kro').textContent=r+'%';$('#kpo').textContent=p+' bps';$('#kco').textContent=c+' bps';
+  const rew=b*r/100/12,sub=f*p/1e4,sw=b*c/1e4,mx=Math.max(rew,sub,sw,1);
+  $('#calc').innerHTML=[['Rewards on balances',rew,'var(--pri)','per month, ongoing'],['Payout subsidy',sub,'var(--f3)','per month, 60 days'],['Switching cost covered',sw,'var(--f4)','one time']].map(([l,v,col,u])=>`<div class="vrow"><span>${l}</span><span class="t"><i style="width:${v/mx*100}%;background:${col}"></i></span><b>$${Math.round(v).toLocaleString('en-US')}<span>${u}</span></b></div>`).join('');
+  const lead=rew>=sub, ratio=lead?(sub?rew/sub:0):(rew?sub/rew:0);
+  $('#calcnote').textContent=!sub&&!rew?'':lead?`At these inputs, rewards are worth ${ratio?ratio.toFixed(1)+'x':'more than'} the payout subsidy, so rewards should lead the conversation. This is typical of partners that keep balances, such as treasury, payroll prefunding, and marketplaces holding funds before payout.`:`At these inputs, the payout subsidy is worth ${ratio?ratio.toFixed(1)+'x':'more than'} the rewards, so the subsidy should lead the conversation. This is typical of high-turnover partners, such as remittance and B2B payments, that hold little between payouts.`;
+}
+let whyAll=false;
+function renderWhy(){
+  const sel=out.picked.slice().sort((a,b)=>a.rank-b.rank), ex=out.excluded, cap=10, shown=whyAll?ex:ex.slice(0,cap);
+  const row=(x,tail)=>`<span class="m">#${x.rank}</span><span><b>${esc(x.p.n)}</b> <span class="m">· ${esc(tail)}</span></span>`;
+  $('#why').innerHTML=`<div class="why"><div><h3>Why these ten</h3><div class="wl" style="grid-template-columns:2.6em minmax(0,max-content) max-content;justify-content:start;column-gap:14px">${sel.map(x=>row(x,x.reason||'')+`<span class="m">day ${x.end}</span>`).join('')}</div></div>`+
+   `<div>${ex.length?`<h3>Ranked above #${sel[sel.length-1].rank} but not selected</h3><div class="wl" style="grid-template-columns:2.6em minmax(0,1fr)">${shown.map(x=>row(x,x.skip||'')).join('')}</div>${ex.length>cap?`<button class="ghost" id="whymore" style="margin-top:10px">${whyAll?'Show fewer':`Show ${ex.length-cap} more`}</button>`:''}`:''}</div></div>`;
+  const b=$('#whymore');if(b)b.onclick=()=>{whyAll=!whyAll;renderWhy();};
+}
+function renderGoals(){
+  const t=out.targets, M=40;
+  const liveRow=`<div class="goal"><span>Live partners</span><span class="t"><i style="width:${t.verified/M*100}%"></i><i style="left:${t.verified/M*100}%;width:${t.toVerify/M*100}%;background:var(--f4);border-radius:0 4px 4px 0"></i><s style="left:${t.liveTarget/M*100}%"></s></span><b>${t.liveNow} → ${t.liveTarget}</b></div>
+  <p class="note" style="margin:-6px 0 10px">${t.verified} verified live today and ${t.toVerify} to verify, plus ${t.wgTarget} white glove launches (${t.wgBy90} scheduled by day 90, planning for ${Math.round((1-S.wgHit)*100)}% to slip) and ${t.scaled} from the scaled path.</p>`;
+  const rows=[['White glove launches live',0,t.wgTarget,10,`${t.wgTarget} of ${out.picked.length}`],['Corridor playbooks proven',0,3,5,'3'],['Not-started partners dispositioned',0,48,48,'48 of 48'],['Actual OUSD run-rate',null,15,25,'$15M+/mo'],['Active 30 days after subsidy',null,70,100,'70%+']];
+  $('#goals').innerHTML=liveRow+rows.map(([l,a,tg,m,v])=>`<div class="goal"><span>${l}</span>${a===null?`<span class="note">Not yet measured</span>`:`<span class="t"><i style="width:${a/m*100}%"></i><s style="left:${tg/m*100}%"></s></span>`}<b>${v}</b></div>`).join('')+'<p class="note">Bar shows today, tick shows the target.</p>';
+}
+function renderAsks(){
+  const R=out.rows,sum=f=>R.filter(f).reduce((a,x)=>a+x.vol,0),cnt=f=>R.filter(f).length,brl=out.corridors.BRL,eu=x=>x.p.geo.startsWith('EU'),mc=x=>/multi-chain/i.test(x.p.no);
+  const A=[['Sales','By day 7',[['Named integration contact before handoff',`Meridian alone is ${fm(48e6)}/month with no contact.`],['Fix the CRM gaps',`${fm(sum(x=>x.p.vs!=='crm'))}/month of volume is unverified across four records.`],['Source a BRL off-ramp',`${brl.deps.length} senders and ${fm(brl.demand)}/month, unless Granite Pay's route can be shared.`]]],
+   ['Product and engineering','By day 14',[['Supported chain list',`${cnt(mc)} partners asking about multi-chain, ${fm(sum(mc))}/month.`],['Self-serve sandbox and live status telemetry','Live should be measured from wallet data rather than CRM fields.'],['Named escalation engineer','One owner for failed payouts and integration bugs on the first 10.']]],
+   ['Leadership and compliance','By day 14',[['Capped budget for the switching incentive','With post-pilot pricing agreed up front.'],['Decisions on EEA and BRL corridors',`${cnt(eu)} EU-facing partners, ${fm(sum(eu))}/month.`],['Exec introductions to Meridian and Heron','A staffing date from Meridian, and Heron\'s agreement to accept OUSD once Bluefin\'s volume is committed.']]]];
+  $('#askcols').innerHTML=A.map(([t,d,L])=>`<div class="ask panel"><h3>${t}</h3><div class="due">${d}</div><ul>${L.map(([a,b])=>`<li><b>${a}</b><span>${esc(b)}</span></li>`).join('')}</ul></div>`).join('');
+}
+function renderAll(){outW();renderTable();drawMap();renderInspector();renderCorrSide();drawCorr();renderLaunch();renderAsks();}
+
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section.dir').forEach(s=>io.observe(s));
+buildControls();$('#pick').value=sel;setBase();renderAll();renderCalc();syncInputs();
+const ro=new ResizeObserver(()=>{drawMap();drawCorr();drawGantt();});[$('#mapfig'),$('#cfig'),$('#gfig')].forEach(e=>ro.observe(e));
+}
+</script>
+</body>
+</html>
